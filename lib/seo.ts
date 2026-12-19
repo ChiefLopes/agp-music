@@ -77,7 +77,7 @@ export function buildPageMetadata({
       locale: "en_US",
       images: [
         {
-          url: "/images/banner_new.png",
+          url: "/images/banner_new.jpg",
           width: 1200,
           height: 1200,
           alt: "AGP Music — Prophecy Fulfilled Debut Album",
@@ -94,7 +94,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/banner_new.png"],
+      images: ["/images/banner_new.jpg"],
     },
   };
 }

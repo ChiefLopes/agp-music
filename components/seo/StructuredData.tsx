@@ -43,7 +43,7 @@ export default function StructuredData() {
         ],
         url: SITE_URL,
         logo: `${SITE_URL}/images/AGPLogo.jpeg`,
-        image: `${SITE_URL}/images/banner_new.png`,
+        image: `${SITE_URL}/images/banner_new.jpg`,
         email: `mailto:${group.email}`,
         description:
           "Assemblage of Gospel Propellers (AGP Music) is a Brotherhood of the Cross and Star (BCS) white garment gospel music group dedicated to propagating and propelling the Gospel of Jesus Christ through worship and song.",
@@ -63,7 +63,7 @@ export default function StructuredData() {
         name: album.title,
         datePublished: String(album.year),
         numTracks: songs.length,
-        image: `${SITE_URL}/images/banner_new.png`,
+        image: `${SITE_URL}/images/banner_new.jpg`,
         url: `${SITE_URL}/music`,
         byArtist: { "@id": `${SITE_URL}/#music-group` },
         genre: ["Gospel", "White Garment Gospel", "BCS Gospel Music"],

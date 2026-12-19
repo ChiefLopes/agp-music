@@ -85,7 +85,7 @@ export const album = {
   title: "Prophecy Fulfilled",
   year: 2024,
   trackCount: 8,
-  coverArt: "/images/banner_new.png",
+  coverArt: "/images/banner_new.jpg",
   description:
     "A debut offering of white garment gospel worship and proclamation from the Brotherhood of the Cross and Star (BCS) — eight songs born from surrendered hearts, lifting the name of God and propagating the Gospel from the sanctuary into the streets.",
   streaming: {
@@ -197,7 +197,7 @@ export const galleryShowcase: GalleryShowcaseItem[] = [
       "Official debut album artwork featuring the full eight-track release and ministry crest.",
     category: "Debut Release",
     year: "2024",
-    image: "/images/banner_new.png",
+    image: "/images/banner_new.jpg",
     aspect: "square",
   },
   {

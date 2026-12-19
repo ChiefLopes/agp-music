@@ -74,6 +74,7 @@ export function SpotifyPlayerProvider({
 
   const [mounted, setMounted] = useState(false);
   const [minimized, setMinimized] = useState(true);
+  const [playerActivated, setPlayerActivated] = useState(false);
   const [floatingMode, setFloatingMode] = useState<"compact" | "expanded">(
     "compact",
   );
@@ -171,12 +172,16 @@ export function SpotifyPlayerProvider({
   const isOpen = mounted && !minimized;
 
   const toggleOpen = useCallback(() => {
-    setMinimized((prev) => !prev);
+    setMinimized((prev) => {
+      if (prev) setPlayerActivated(true);
+      return !prev;
+    });
   }, []);
 
   const dockToSlot = useCallback(() => {
     setForceFloating(false);
     setMinimized(false);
+    setPlayerActivated(true);
   }, []);
 
   const iframeHeight = isInline
@@ -231,7 +236,10 @@ export function SpotifyPlayerProvider({
           {isFloating && minimized ? (
             <button
               type="button"
-              onClick={() => setMinimized(false)}
+              onClick={() => {
+                setPlayerActivated(true);
+                setMinimized(false);
+              }}
               className="flex h-12 items-center gap-2.5 bg-gold px-4 pr-5 text-left text-sapphire-deep transition-colors hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
               aria-label={`Open ${album.title} music player`}
             >
@@ -329,20 +337,68 @@ export function SpotifyPlayerProvider({
                   }
             }
           >
-            <iframe
-              title={`${album.title} — Spotify player`}
-              src={album.spotifyEmbedUrl}
-              width="100%"
-              height={iframeHeight}
-              frameBorder="0"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="eager"
-              className="block w-full bg-sapphire-deep"
-              style={{
-                height: iframeHeight,
-                maxHeight: isFloating ? "calc(100dvh - 8.5rem)" : undefined,
-              }}
-            />
+            {playerActivated ? (
+              <iframe
+                title={`${album.title} — Spotify player`}
+                src={album.spotifyEmbedUrl}
+                width="100%"
+                height={iframeHeight}
+                frameBorder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                className="block w-full bg-sapphire-deep"
+                style={{
+                  height: iframeHeight,
+                  maxHeight: isFloating ? "calc(100dvh - 8.5rem)" : undefined,
+                }}
+              />
+            ) : (
+              <div
+                className="flex w-full flex-col items-center justify-center gap-3 bg-sapphire-deep p-5 text-center text-cream"
+                style={{
+                  height: iframeHeight,
+                  maxHeight: isFloating ? "calc(100dvh - 8.5rem)" : undefined,
+                }}
+              >
+                <div className="flex items-center gap-3">
+                  <img
+                    src={album.coverArt}
+                    alt={`${album.title} cover art`}
+                    width={isInline ? 120 : 64}
+                    height={isInline ? 120 : 64}
+                    className="rounded-lg border-2 border-gold object-cover"
+                  />
+                  {!isInline && (
+                    <div className="min-w-0 text-left">
+                      <p className="truncate font-display text-sm font-bold text-cream">
+                        {album.title}
+                      </p>
+                      <p className="label-meta text-[10px] text-gold">
+                        8 Tracks · Spotify
+                      </p>
+                    </div>
+                  )}
+                </div>
+                {isInline && (
+                  <div>
+                    <p className="font-display text-2xl font-extrabold text-cream">
+                      {album.title}
+                    </p>
+                    <p className="mt-1 label-meta text-xs text-gold">
+                      8 Tracks · Stream on Spotify
+                    </p>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setPlayerActivated(true)}
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-outline bg-gold px-5 py-2 label-meta text-xs font-extrabold text-sapphire-deep transition-colors hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+                >
+                  <span aria-hidden="true">▶</span>
+                  Load Spotify Player
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

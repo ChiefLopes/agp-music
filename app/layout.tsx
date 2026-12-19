@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/images/banner_new.png",
+        url: "/images/banner_new.jpg",
         width: 1200,
         height: 1200,
         alt: "AGP Music — Prophecy Fulfilled Debut Album",
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     title: "AGP Music — Assemblage of Gospel Propellers | BCS Gospel Music",
     description:
       "Brotherhood of the Cross and Star (BCS) white garment gospel music propagating the Gospel through song.",
-    images: ["/images/banner_new.png"],
+    images: ["/images/banner_new.jpg"],
   },
 };
 
