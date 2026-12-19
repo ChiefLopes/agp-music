@@ -3,31 +3,98 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --bg-canvas: #fbf6ec;
+  --bg-surface: #f3e6ce;
+  --bg-card: #fffdf8;
+  --text-primary: #0e1d42;
+  --text-secondary: #304575;
+  --text-muted: #5a6f9b;
+  --border-ink: #0e1d42;
+  --border-soft: rgba(14, 29, 66, 0.16);
+  --shadow-color: #0e1d42;
+  --dot-color: rgba(29, 68, 168, 0.13);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+.dark {
+  --bg-canvas: #09122b;
+  --bg-surface: #101e45;
+  --bg-card: #162758;
+  --text-primary: #fbf6ec;
+  --text-secondary: #c8d6f4;
+  --text-muted: #8ca3d6;
+  --border-ink: #e5a922;
+  --border-soft: rgba(251, 246, 236, 0.16);
+  --shadow-color: #030714;
+  --dot-color: rgba(247, 201, 72, 0.13);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  @apply bg-canvas text-ink font-body antialiased selection:bg-gold/40 selection:text-ink transition-colors duration-200;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Theme-aware scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e5a922 var(--bg-canvas);
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #e5a922;
+  border-radius: 9999px;
+  border: 2px solid var(--bg-canvas);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #c81d35;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .label-meta {
+    @apply font-body text-[11px] sm:text-xs font-bold uppercase tracking-editorial;
+  }
+
+  .bg-halftone {
+    background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+  }
+}
+
+@layer components {
+  .cartoon-card {
+    @apply rounded-2xl border-2 border-outline bg-card shadow-cartoon;
+  }
+
+  .cartoon-card-interactive {
+    @apply rounded-2xl border-2 border-outline bg-card shadow-cartoon transition-all duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-cartoon-lg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

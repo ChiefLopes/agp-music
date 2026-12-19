@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AGP Music — Assemblage of Gospel Propellers
 
-## Getting Started
+A multi-page marketing site for the gospel group **Assemblage of Gospel Propellers (AGP Music)**, built to feel "like an encounter before a note is even played." Debut album: _Sounds of Heaven Vol. 1_.
 
-First, run the development server:
+## Tech stack
+
+- **Next.js 14** (App Router) + **TypeScript**
+- **Tailwind CSS** with a custom cathedral/concert-hall palette
+- **Framer Motion** for entrance, scroll-reveal, and hover animations (all respect `prefers-reduced-motion`)
+- **next/font** — Playfair Display (display) + Inter (body)
+- **next/image** for all imagery
+- **react-icons** for streaming + social brand icons
+- No backend — all content lives in [`lib/data.ts`](lib/data.ts)
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm start       # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/            # routes: / (home), /about, /music, /gallery, /contact
+components/ui/      # Navbar, Footer, Button, SectionLabel, StreamingButton, Reveal, Section, icons
+components/sections # HeroSection, LightRays, AlbumCard, SongCard, TrackList,
+                    # GalleryGrid, MembersGrid, ContactForm, ContactInfo, PageHero, QuoteStrip, SpotifyEmbed
+lib/            # data.ts (single source of truth), motion variants, hooks, utils
+public/images/  # SVG placeholder art (album cover, members, gallery)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Before launch — replace the placeholders
 
-## Learn More
+All placeholder values are marked in [`lib/data.ts`](lib/data.ts). Search for:
 
-To learn more about Next.js, take a look at the following resources:
+- `REPLACE` / `REPLACE_WITH_REAL_ID` — Spotify / Apple Music / YouTube Music URLs (album + each track) and the Spotify **embed** URL (`album.spotifyEmbedUrl`).
+- `socialLinks` — Instagram / YouTube / Facebook URLs.
+- `group.email` — the real booking email.
+- `public/images/*.svg` — swap the generated placeholder art for real photography (update the paths in `data.ts` if you change extensions; `next.config.mjs` currently allows SVG via `dangerouslyAllowSVG` for the placeholders).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The contact form has no backend yet — submissions are validated client-side and `console.log`-ged. Wire `ContactForm`'s `onSubmit` to a real endpoint when ready.
